@@ -1,0 +1,134 @@
+/* Highlights */
+
+.simple-annotator-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    transform-origin: 0 0;
+    /* Text under a highlight can still be selected. Clicks are matched by position instead. */
+    pointer-events: none;
+}
+
+.simple-annotator-highlight {
+    --simple-annotator-color: var(--color-yellow);
+    position: absolute;
+    border-radius: 2px;
+}
+
+.simple-annotator-highlight.mod-text {
+    background-color: color-mix(in srgb, var(--simple-annotator-color) 25%, transparent);
+}
+
+.simple-annotator-highlight.mod-region {
+    border: 2px dashed var(--simple-annotator-color);
+}
+
+.simple-annotator-highlight.mod-flash {
+    outline: 2px solid var(--interactive-accent);
+    outline-offset: 2px;
+}
+
+/* The block in the note */
+
+.callout[data-callout="pdf"] {
+    --callout-color: var(--color-yellow);
+    --callout-icon: lucide-highlighter;
+    background-color: color-mix(in srgb, var(--callout-color) 20%, transparent);
+}
+
+.simple-annotator-region-embed img {
+    display: block;
+    max-width: 100%;
+}
+
+/* The color menu */
+
+.menu-item:has(.simple-annotator-swatches) .menu-item-icon {
+    display: none;
+}
+
+.simple-annotator-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--size-4-2);
+    max-width: 280px;
+    padding: var(--size-4-1) 0;
+}
+
+.simple-annotator-swatches button {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 50%;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.simple-annotator-swatches .simple-annotator-delete {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: var(--text-error);
+}
+
+.simple-annotator-swatches button:hover,
+.simple-annotator-swatches button:focus-visible {
+    outline: 2px solid var(--text-normal);
+    outline-offset: 1px;
+}
+
+.simple-annotator-touch-menu.mod-sheet .simple-annotator-swatches {
+    max-width: none;
+}
+
+.simple-annotator-touch-menu .simple-annotator-swatches {
+    gap: var(--size-4-3);
+}
+
+.simple-annotator-touch-menu .simple-annotator-swatches button {
+    width: 40px;
+    height: 40px;
+}
+
+.simple-annotator-touch-menu .menu-item {
+    padding-top: var(--size-4-2);
+    padding-bottom: var(--size-4-2);
+    font-size: var(--font-ui-medium);
+}
+
+/* Annotate region: while dragging a box, a finger neither scrolls nor selects text */
+
+.simple-annotator-region-mode .page,
+.simple-annotator-region-mode .page * {
+    cursor: crosshair !important;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.simple-annotator-region-box {
+    position: absolute;
+    z-index: 100;
+    border: 2px dashed var(--interactive-accent);
+    background-color: rgba(var(--interactive-accent-rgb), 0.15);
+    pointer-events: none;
+}
+
+/* Settings */
+
+.simple-annotator-settings textarea {
+    width: 100%;
+    min-width: 20em;
+    font-family: var(--font-monospace);
+}
+
+/* Obsidian cuts off the top and bottom of the ring around a focused color */
+.simple-annotator-settings input[type="color"] {
+    height: calc(var(--swatch-height) + 4px);
+}
+
+/* The box already has the whole width there */
+.is-phone .simple-annotator-settings textarea {
+    min-width: 0;
+}

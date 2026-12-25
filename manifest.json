@@ -1,0 +1,10 @@
+{
+    "id": "simple-annotator",
+    "name": "Simple Annotator",
+    "version": "1.0.0",
+    "minAppVersion": "1.15.1",
+    "description": "Highlight a PDF while you read, and find every highlight in the note of that book. Works with a mouse and with touch.",
+    "author": "ToYoNiX",
+    "authorUrl": "https://github.com/ToYoNiX",
+    "isDesktopOnly": false
+}

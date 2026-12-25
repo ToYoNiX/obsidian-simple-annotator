@@ -1,0 +1,25 @@
+{
+    "name": "obsidian-simple-annotator",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Highlight a PDF while you read, and find every highlight in the note of that book.",
+    "type": "module",
+    "scripts": {
+        "dev": "node esbuild.config.mjs",
+        "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+        "lint": "eslint .",
+        "test": "node --test 'tests/*.test.mjs'"
+    },
+    "author": "ToYoNiX",
+    "license": "MIT",
+    "devDependencies": {
+        "@types/node": "^24.3.0",
+        "@typescript-eslint/parser": "8.x",
+        "esbuild": "0.25.9",
+        "eslint": "^9.34.0",
+        "eslint-plugin-obsidianmd": "^0.6.0",
+        "obsidian": "latest",
+        "pdfjs-dist": "^5.4.54",
+        "typescript": "5.x"
+    }
+}
